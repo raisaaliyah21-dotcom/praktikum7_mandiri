@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Penilaian Mahasiswa</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaf2f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        h2 {
+            text-align: center;
+            color: #145a8d;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #0877bd;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #064f80;
+        }
+
+        #hasil {
+            margin-top: 20px;
+            padding: 12px;
+            background: #e8f4fc;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Form Penilaian Mahasiswa</h2>
+
+    <label>Nama Mahasiswa</label>
+    <input type="text" id="nama" placeholder="Masukkan nama mahasiswa">
+
+    <label>Nilai Mahasiswa (0-100)</label>
+    <input type="number" id="nilai" placeholder="Masukkan nilai">
+
+    <button id="proses">Proses Nilai</button>
+
+    <div id="hasil"></div>
+</div>
+
+<script>
+    // Function untuk menentukan status kelulusan
+    function cekKelulusan(nilai) {
+        if (nilai >= 60) {
+            return "Lulus";
+        } else {
+            return "Tidak Lulus";
+        }
+    }
+
+    // Mengambil elemen HTML
+    const tombol = document.getElementById("proses");
+
+    tombol.addEventListener("click", function() {
+
+        const nama = document.getElementById("nama").value.trim();
+        const nilaiInput = document.getElementById("nilai").value;
+        const hasil = document.getElementById("hasil");
+
+        const nilai = Number(nilaiInput);
+
+        // Validasi nama
+        if (nama === "") {
+            hasil.textContent = "Pesan: nama wajib diisi!";
+            return;
+        }
+
+        // Validasi nilai kosong
+        if (nilaiInput === "") {
+            hasil.textContent = "Pesan: nilai wajib diisi!";
+            return;
+        }
+
+        // Validasi nilai 0-100
+        if (!Number.isFinite(nilai) || nilai < 0 || nilai > 100) {
+            hasil.textContent = "Pesan: nilai harus 0-100!";
+            return;
+        }
+
+        // Memanggil function
+        const status = cekKelulusan(nilai);
+
+        // Menampilkan hasil
+        hasil.textContent =
+            "Nama: " + nama +
+            " | Nilai: " + nilai +
+            " | Status: " + status;
+    });
+</script>
+
+</body>
+</html>
